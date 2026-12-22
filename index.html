@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bagmade Apps: free apps that keep your stuff yours</title>
+<meta name="description" content="Free apps by Bagmade Apps. Cutjoy edits your talking videos, Swapshot hides private details in screenshots, and Skimmer is a browser you can share with your AI.">
+<meta property="og:title" content="Bagmade Apps">
+<meta property="og:description" content="Free apps that keep your stuff yours: Cutjoy, Swapshot, Skimmer and Perch.">
+<meta property="og:image" content="https://devx-rgb-cmd.github.io/img/card.png">
+<meta property="og:url" content="https://devx-rgb-cmd.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff5b35">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Gabarito;src:url(img/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--org:#ff5b35;--ink:#1c0d08;--sun:#ffd62e;--sky:#d5e4ea}
+*{box-sizing:border-box}body{margin:0;background:var(--org);color:var(--ink);font:20px/1.5 Gabarito,system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}img,video{display:block;max-width:100%}img{height:auto}:focus-visible{outline:3px solid #2456ff;outline-offset:3px}
+.in{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px clamp(30px,6vw,90px);padding-top:64px;padding-bottom:72px}.top svg{width:clamp(190px,25vw,330px)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0;text-wrap:balance}h1{font-size:clamp(48px,7.4vw,104px)}h2{font-size:clamp(44px,5.6vw,76px)}
+.name{font-size:25px;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}.top p:not(.name){font-size:22px;max-width:30em;margin:24px 0 0;text-wrap:pretty}
+.follow{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:26px;font-weight:700}
+.app .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(30px,6vw,90px);align-items:center;padding-top:80px;padding-bottom:80px}
+.app p{font-size:22px;line-height:1.45;max-width:27em;margin:18px 0 28px;text-wrap:pretty}
+.go{display:inline-block;text-decoration:none;font-weight:700;font-size:21px;padding:15px 26px;border-radius:14px;background:var(--ink);color:#fff;transition:transform .15s}.go:hover{transform:translateY(-2px)}
+.cut{background:var(--ink);color:#fff}.cut .go{background:var(--org);color:var(--ink)}.cut video{height:min(70vh,560px);aspect-ratio:9/16;border-radius:30px;margin:0 auto;background:#000}
+.swap{background:var(--sun);color:#1a1626}.swap .go{background:#1a1626}.two{position:relative;padding:0 0 13% 12%}.two img{border-radius:12px;box-shadow:0 16px 40px #5c430040}.two img+img{position:absolute;left:0;bottom:0;width:74%;border:5px solid #6a2bd9;border-radius:16px}
+.skim{background:var(--sky);color:#12303b}.skim .go{background:#d0431a}.skim img{border-radius:12px;box-shadow:0 16px 40px #12303b33}
+footer{padding:30px 0 40px;font-size:18px}footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:600}
+@media(max-width:820px){.top,.app .in{grid-template-columns:minmax(0,1fr)}.top{padding-top:34px;padding-bottom:48px}.top svg{width:150px;order:-1}.app .in{padding-top:56px;padding-bottom:56px}.cut video{height:auto;width:min(68vw,280px)}.go{display:block;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="in top">
+  <div>
+    <p class="name">Bagmade Apps</p>
+    <h1>Free apps that keep your stuff yours.</h1>
+    <p>They do the boring part for you, right on your own computer. No accounts.</p>
+    <div class="follow"><a href="https://www.youtube.com/@bagmadeapps">YouTube</a><a href="https://www.tiktok.com/@bagmadeapps">TikTok</a><a href="https://github.com/Devx-rgb-cmd">GitHub</a></div>
+  </div>
+  <svg viewBox="-262 -270 524 534" aria-hidden="true"><path d="M-92-120v-40a92 92 0 0 1 184 0v40" fill="none" stroke="#1c0d08" stroke-width="34" stroke-linecap="round"/><path d="M-190-128H190q26 0 29 26l27 298q4 54-50 54h-392q-54 0-50-54l27-298q3-26 29-26z" fill="#1c0d08"/><rect x="-126" y="-64" width="112" height="112" rx="28" fill="#ff5b35"/><rect x="14" y="-64" width="112" height="112" rx="28" fill="#ffd62e"/><rect x="-126" y="76" width="112" height="112" rx="28" fill="#8a4dff"/><rect x="14" y="76" width="112" height="112" rx="28" fill="#fff4ec"/></svg>
+</header>
+<main>
+  <section class="app cut"><div class="in">
+    <div><h2>Cutjoy</h2><p>Drop in a video of yourself talking. Cutjoy cuts the pauses and ums, makes it vertical and adds captions.</p><a class="go" href="https://devx-rgb-cmd.github.io/cutjoy/">Edit a video</a></div>
+    <video id="clip" src="img/example-short.mp4" poster="img/example-short.jpg" muted loop playsinline aria-label="A cartoon person talking, with captions, made by Cutjoy"></video>
+  </div></section>
+  <section class="app swap"><div class="in">
+    <div><h2>Swapshot</h2><p>Before you share a screenshot, swap the names, emails, card numbers and keys in it for realistic fakes.</p><a class="go" href="https://devx-rgb-cmd.github.io/swapshot/">Clean a screenshot</a></div>
+    <div class="two"><img src="img/before.png" alt="A support message with private details" loading="lazy"><img src="img/after.png" alt="The same message with made-up details instead" loading="lazy"></div>
+  </div></section>
+  <section class="app skim"><div class="in">
+    <div><h2>Skimmer and Perch</h2><p>A web browser you can share with your AI, and a home screen that shows what the AI is doing. For Windows.</p><a class="go" href="https://devx-rgb-cmd.github.io/perch/">See how it works</a></div>
+    <img src="img/skimmer.png" width="1280" height="800" alt="Skimmer asking before an AI uses a new site" loading="lazy">
+  </div></section>
+</main>
+<footer><div class="in"><span>Bagmade Apps</span><a href="https://github.com/Devx-rgb-cmd">All the code is on GitHub</a></div></footer>
+<script>
+// Plays the clip only while it can be seen, and not for people who ask for less movement.
+const v = document.querySelector('#clip');
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v); else v.controls = true;
+</script>
+</body>
+</html>
