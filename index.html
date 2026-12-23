@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bagmade Apps: free apps and games in a little 3D world</title>
+<title>Bagmade Apps: free apps and games in a little 3D office</title>
 <meta name="description" content="Apps and games by Bagmade Apps. Cutjoy edits your talking videos, Swapshot hides private details in screenshots, Skimmer is a browser you can share with your AI, and Planet Vacuum is a game for Windows.">
 <meta property="og:title" content="Bagmade Apps">
-<meta property="og:description" content="A little 3D world of apps and games. Click an island to see what lives there.">
-<meta property="og:image" content="https://devx-rgb-cmd.github.io/img/card.png">
+<meta property="og:description" content="A little 3D office. Every app and game has a room, and you can walk in.">
+<meta property="og:image" content="https://devx-rgb-cmd.github.io/img/card.jpg">
 <meta property="og:url" content="https://devx-rgb-cmd.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff6a3d">
+<meta name="theme-color" content="#0b1420">
 <link rel="icon" href="icon.svg">
 <style>
 @font-face{font-family:Gabarito;src:url(img/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
 :root{--ink:#1c0d08;--cream:#fff4ec;--hot:#ff5b35;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:#ff8a52;color:var(--ink);font:18px/1.45 Gabarito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+body{margin:0;background:#0b1420;color:var(--cream);font:18px/1.45 Gabarito,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas.over{cursor:pointer}canvas.drag{cursor:grabbing}
 a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:3px}
-header{position:fixed;z-index:3;inset:0 0 auto;padding:max(22px,env(safe-area-inset-top)) clamp(18px,3vw,40px);display:flex;align-items:center;gap:8px 24px;pointer-events:none;color:var(--tone,#1c0d08);transition:color .8s}
+header{position:fixed;z-index:3;inset:0 0 auto;padding:max(22px,env(safe-area-inset-top)) clamp(18px,3vw,40px);display:flex;align-items:center;gap:8px 24px;pointer-events:none;color:var(--cream)}
 header>*{pointer-events:auto}.home{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800;letter-spacing:-.02em;padding:0}.home svg{width:38px;height:38px}
 .follow{margin-inline-start:auto;display:flex;gap:22px;font-weight:700}.follow a{text-decoration:none;padding:10px 0}.follow a:hover{text-decoration:underline;text-underline-offset:4px}
 #tags{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .35s}#tags.off{opacity:0;visibility:hidden}
@@ -35,29 +35,38 @@ header>*{pointer-events:auto}.home{display:flex;align-items:center;gap:12px;font
 .go{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:20px;padding:15px 22px;border-radius:14px;background:var(--c);color:var(--k);margin-top:20px}.go:hover{filter:brightness(1.08)}
 .go+.go{margin-top:10px;background:#3a231a;color:var(--cream)}
 .way{display:flex;align-items:center;gap:8px;margin-top:18px}.way button{min-height:46px;padding:0 14px;border-radius:12px;font-weight:700;background:#3a231a;color:var(--cream)}.way button:hover{background:#533327}.way .sq{width:46px;padding:0;display:grid;place-items:center}.way .sq svg{width:20px;height:20px}.way #out{margin-inline-start:auto}
-#hint{position:fixed;z-index:1;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;font-weight:700;font-size:19px;margin:0;pointer-events:none;color:var(--ink);transition:opacity .4s}#hint.off{opacity:0}
+#hint{position:fixed;z-index:1;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;font-weight:700;font-size:19px;margin:0;pointer-events:none;color:var(--cream);text-shadow:0 1px 6px #000a;transition:opacity .4s}#hint.off{opacity:0}
+#walk{background:var(--sun,#ffd62e);color:var(--ink);font-weight:800;padding:11px 20px;border-radius:12px;margin-inline-start:auto}#walk:hover{background:#ffe26a}#walk+.follow{margin-inline-start:0}
+#names{position:fixed;inset:0;z-index:1;pointer-events:none}#names.off,#names .one[style*=hidden]{visibility:hidden}#names .one{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;background:#1c0d08d9;color:var(--cream);font-weight:700;font-size:14px;line-height:1;padding:6px 9px;border-radius:8px;white-space:nowrap}#names i,#crew i{width:9px;height:9px;border-radius:50%;background:#8b7468;flex:none}#names .busy i,#crew .on i{background:#5fe08f}#names .one:hover,#names .one.on{background:var(--c);color:var(--ink)}
+#who{position:fixed;z-index:2;left:clamp(20px,6vw,90px);bottom:clamp(28px,9vh,90px);max-width:min(560px,calc(100vw - 40px));text-shadow:0 2px 14px #000c;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility .35s}#who.off{opacity:0;visibility:hidden;transform:translateY(24px)}#who b{display:block;font-size:clamp(64px,8vw,112px);line-height:.95;font-weight:900;letter-spacing:-.04em}#who span{display:inline-block;background:var(--c);color:var(--ink);font-weight:800;font-size:20px;padding:6px 14px;border-radius:8px;margin-top:12px;text-shadow:none}#who p{font-size:24px;font-weight:600;margin:12px 0 0;line-height:1.3;text-wrap:balance}#who small{font-size:17px;color:#d9c6ba}#who div{display:flex;gap:8px;margin-top:18px}#who button{background:var(--cream);color:var(--ink);font-weight:700;padding:11px 18px;border-radius:12px}#who button:hover{background:var(--c)}
+#crew{position:fixed;z-index:2;left:clamp(16px,2.4vw,34px);top:104px;width:310px;max-height:calc(100% - 180px);overflow:auto;background:#1c0d08e6;border-radius:18px;padding:18px 10px 10px;transition:opacity .3s,visibility .3s}#crew.off{opacity:0;visibility:hidden}#crew h2{margin:0 10px 8px;font-size:22px;font-weight:800;letter-spacing:-.02em}#crew ul{list-style:none;margin:0;padding:0}#crew button{display:flex;gap:11px;align-items:baseline;width:100%;text-align:start;padding:7px 10px;border-radius:10px;line-height:1.25}#crew button:hover{background:#3a231a}#crew b{display:block;font-size:16px;color:#d9c6ba;font-weight:700}#crew .on b{color:var(--c)}#crew em{display:block;font-style:normal;font-size:15px;color:#a98c7e}#crew .on em{color:var(--cream)}#crew small{font-size:14px;color:#a98c7e}
+#talk{position:fixed;z-index:2;left:50%;bottom:36px;transform:translateX(-50%);max-width:min(720px,calc(100vw - 32px));background:#1c0d08e6;font-weight:700;padding:12px 20px;border-radius:14px;text-align:center;display:none}#talk.big{font-size:24px;background:var(--cream);color:var(--ink)}.walking #talk{display:block}
 #plain{position:relative;z-index:4;height:100%;overflow:auto;padding:110px 24px 40px;max-width:720px;margin:auto}#plain[hidden]{display:none}#plain h1{font-size:44px;line-height:1;margin:0 0 20px}#plain li{margin:0 0 16px;font-size:20px}#plain ul{padding:0;list-style:none}#plain a{font-weight:800}
 @media(max-width:760px),(max-aspect-ratio:1/1){
  #card{right:12px;left:12px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-height:56%;padding:20px 20px 16px;transform:none}#card.off{transform:translateY(30px)}#card h2{font-size:36px}#card p{font-size:17px;margin-top:8px}#card img{display:none}.go{margin-top:14px;padding:13px}.way{margin-top:12px}
- #tags button{font-size:15px;padding:9px 11px 10px;border-radius:10px}.home{font-size:20px}.home svg{width:32px;height:32px}.follow{gap:14px;font-size:16px}#hint{font-size:17px}
+ #tags button{font-size:15px;padding:9px 11px 10px;border-radius:10px}.home{font-size:20px}.home svg{width:32px;height:32px}.follow{gap:14px;font-size:16px}#hint{font-size:17px}#walk,#crew{display:none}#names .one{font-size:12px;padding:4px 6px}.follow{margin-inline-start:auto!important}
 }
+@media(pointer:coarse){#walk{display:none}.follow{margin-inline-start:auto!important}}
+@media(max-width:1100px){#crew{display:none}}
 @media(max-width:430px){.home span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="view" aria-label="A 3D world of small islands, one for each app and game"></canvas>
+<canvas id="view" aria-label="A 3D office at night, with a room for each app and game"></canvas>
 <header>
-  <button class="home" id="home" aria-label="Bagmade Apps, back to the whole world"><svg viewBox="-262 -270 524 534" aria-hidden="true"><path d="M-92-120v-40a92 92 0 0 1 184 0v40" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round"/><path d="M-190-128H190q26 0 29 26l27 298q4 54-50 54h-392q-54 0-50-54l27-298q3-26 29-26z" fill="currentColor"/><rect x="-126" y="-64" width="112" height="112" rx="28" fill="#ff5b35"/><rect x="14" y="-64" width="112" height="112" rx="28" fill="#ffd62e"/><rect x="-126" y="76" width="112" height="112" rx="28" fill="#8a4dff"/><rect x="14" y="76" width="112" height="112" rx="28" fill="#fff4ec"/></svg><span>Bagmade Apps</span></button>
-  <nav class="follow" aria-label="Follow us"><a href="https://www.youtube.com/@bagmadeapps">YouTube</a><a href="https://www.tiktok.com/@bagmadeapps">TikTok</a><a href="https://github.com/Devx-rgb-cmd">GitHub</a></nav>
+  <button class="home" id="home" aria-label="Bagmade Apps, back to the whole office"><svg viewBox="-262 -270 524 534" aria-hidden="true"><path d="M-92-120v-40a92 92 0 0 1 184 0v40" fill="none" stroke="currentColor" stroke-width="34" stroke-linecap="round"/><path d="M-190-128H190q26 0 29 26l27 298q4 54-50 54h-392q-54 0-50-54l27-298q3-26 29-26z" fill="currentColor"/><rect x="-126" y="-64" width="112" height="112" rx="28" fill="#ff5b35"/><rect x="14" y="-64" width="112" height="112" rx="28" fill="#ffd62e"/><rect x="-126" y="76" width="112" height="112" rx="28" fill="#8a4dff"/><rect x="14" y="76" width="112" height="112" rx="28" fill="#fff4ec"/></svg><span>Bagmade Apps</span></button>
+  <button id="walk">Walk in</button>
+  <nav class="follow" aria-label="Follow us"><a href="https://www.youtube.com/@bagmadeapps">YouTube</a><a href="https://www.tiktok.com/@bagmadeapps">TikTok</a><a href="https://www.instagram.com/bagmadeapps/">Instagram</a><a href="https://x.com/BagmadeAppdev">X</a><a href="https://github.com/Devx-rgb-cmd">GitHub</a></nav>
 </header>
-<div id="tags"></div>
+<div id="names"></div><div id="tags"></div>
+<aside id="crew" class="off" aria-label="The crew"></aside><section id="who" class="off" aria-live="polite"></section><p id="talk"></p>
 <section id="card" class="off" aria-live="polite"></section>
-<p id="hint">Click an island. Drag to look around.</p>
+<p id="hint">Click a room or a person. Drag to look around.</p>
 <main id="plain" hidden>
   <h1>Apps and games by Bagmade Apps</h1>
   <ul>
-    <li><a href="https://devx-rgb-cmd.github.io/cutjoy/">Cutjoy</a> cuts the pauses, ums and repeats out of your talking videos.</li>
+    <li><a href="https://devx-rgb-cmd.github.io/cutjoy/">Cutjoy</a> is a free video editor that cuts the pauses, ums and repeats out of your talking videos.</li>
     <li><a href="https://devx-rgb-cmd.github.io/swapshot/">Swapshot</a> swaps private details in screenshots for realistic fakes.</li>
     <li><a href="https://devx-rgb-cmd.github.io/perch/">Skimmer and Perch</a>: a browser you share with your AI, and a home screen that shows what it is doing.</li>
     <li><a href="https://y2k38z.itch.io/planet-vacuum">Planet Vacuum</a>: a robot vacuum that eats the house, then the city, then the planet.</li>
