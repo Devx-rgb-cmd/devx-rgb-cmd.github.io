@@ -1,4 +1,4 @@
-# Bagmade Apps
+# Bagmade Studios
 
 The home page for my free apps and games: https://devx-rgb-cmd.github.io/
 
