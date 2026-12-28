@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Road Diesel, Edmonton</title>
+<meta name="claude:search" content="Sample website for a made-up diesel pickup repair shop in Edmonton. Pick what the truck is doing and the body turns see-through while the parts to check light up. Then book a drop-off time on the shop's week board. Primer red, white and concrete, with prices, winter checks and hours.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Sample website for a diesel shop">
+<meta property="og:description" content="Pick what the truck is doing, see where the shop looks first, book a time. By Bagmade Studios.">
+<meta property="og:image" content="https://devx-rgb-cmd.github.io/diesel-shop-sample/img/preview.jpg"><meta property="og:url" content="https://devx-rgb-cmd.github.io/diesel-shop-sample/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--primer:#8e3424;--deep:#5f2016;--white:#f6f7f4;--floor:#cfd3cf;--ink:#201a18;--soft:#5b5450;--lit:#ffc31f;--line:#b4b9b4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,.name,.deg{font-stretch:125%;font-weight:800;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,84px);white-space:nowrap}h2{font-size:clamp(30px,4.2vw,56px)}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.dark :focus-visible{outline-color:#fff}
+button{font:inherit;color:inherit;cursor:pointer}
+.sample{background:var(--ink);color:#fff;font-size:14px;padding:8px 0}
+/* the shop wall: white on top, primer below, concrete floor */
+.top{display:flex;align-items:center;gap:30px;padding:20px 0 0}
+.name{font-size:23px;text-decoration:none;color:inherit;margin-right:auto}
+.top nav{display:flex;gap:26px}.top nav a{color:inherit;text-decoration:none}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.call{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:3px;white-space:nowrap}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:end;padding:clamp(28px,4vw,48px) 0 26px}
+.ask p{font-size:19px;padding-bottom:6px}
+.bay{background:linear-gradient(var(--primer) 0 74%,var(--floor) 74%);position:relative}
+.bay .w{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0 36px}
+.what{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding:22px 0 0}
+.what button{background:none;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:3px;padding:10px 17px;font-weight:600;min-height:48px}
+.what button:hover{border-color:#fff}.what button[aria-pressed=true]{background:var(--lit);border-color:var(--lit);color:var(--ink)}
+.stage{overflow:hidden;margin-left:max(-60px,calc((min(1240px,100vw - 40px) - 100vw)/2))}
+.truck{position:relative;aspect-ratio:2000/880;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.truck img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .55s}
+.lit{opacity:0}.lit.on{opacity:1}.open .body{opacity:.2}
+.tag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .4s .3s;pointer-events:none}
+.tag b{background:#fff;color:var(--ink);font-size:14px;line-height:1.2;padding:5px 9px;border-radius:2px;white-space:nowrap}
+.tag i{width:2px;background:#fff}.open .tag{opacity:1}
+.say{color:#fff;padding:34px 0 40px;display:flex;flex-direction:column}
+.say h2{font-size:29px;line-height:1.08;letter-spacing:-.015em}.say p{margin-top:12px}
+.say .from{margin-top:16px;font-weight:700}
+.go{display:inline-block;background:var(--lit);color:var(--ink);border:0;border-radius:3px;font-weight:800;font-size:19px;text-decoration:none;text-align:center;padding:15px 22px;margin-top:18px}.go:hover{background:#ffd252}
+/* booking */
+.book{background:var(--floor);padding:26px 0 96px}
+.sheet{background:#fff;border-radius:3px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.sheet>div{padding:clamp(22px,3.2vw,44px)}.sheet>*+*{border-left:2px dashed var(--line)}
+.sheet h2{font-size:clamp(28px,3.2vw,42px)}
+.board{width:100%;border-collapse:separate;border-spacing:5px;margin:24px -5px 0;table-layout:fixed}
+.board th{font-weight:600;font-size:15px;line-height:1.25;padding:4px 0;text-align:center}.board tr>:first-child{width:56px;text-align:left}
+.board td{padding:0}.board button{width:100%;height:52px;border:2px solid var(--ink);background:#fff;border-radius:3px;font-weight:600;padding:0}
+.board button:hover{background:#fff1c4}.board button[aria-pressed=true]{background:var(--lit)}.board button:disabled{border-color:#e4e7e3;background:#e4e7e3;color:#69706a;font-weight:400;cursor:default}
+label{display:block;font-weight:700;margin-top:18px}
+input,select{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:3px;padding:11px 12px;margin-top:6px;min-height:50px}input:focus,select:focus{border-color:var(--ink)}
+.pick{font-weight:700;font-size:21px;line-height:1.3}
+.sheet .go{width:100%;background:var(--primer);color:#fff;margin-top:24px}.sheet .go:hover{background:var(--deep)}
+.err{color:#a11f12;font-weight:700;margin-top:14px}.err:empty{display:none}
+.note{color:var(--soft);font-size:15px;margin-top:12px}
+.done{display:none;outline:0}.sheet>#done{border:0}.done li{white-space:nowrap}.done li b{white-space:normal}.sent .done{display:block}.sent form,.sent .plan{display:none}.sent{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.done ul{list-style:none;margin-top:22px}.done li{display:flex;justify-content:space-between;gap:20px;border-top:1.5px solid var(--line);padding:11px 0}.done li b{text-align:right}
+.phone{background:#e8ebe7;border-radius:26px;padding:22px 16px 26px;max-width:350px;margin:18px auto 0;border:8px solid var(--ink)}
+.phone p{background:#fff;border-radius:16px 16px 16px 4px;padding:13px 15px;font-size:16px;line-height:1.42;overflow-wrap:anywhere}.phone p+p{margin-top:9px}.phone small{display:block;color:var(--soft);font-size:14px;text-align:center;margin-bottom:10px}
+.again{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:14px 0;font-weight:600}
+/* prices */
+.jobs{padding:96px 0}.jobs .lead{max-width:36em;margin-top:16px;font-size:19px}
+.jobs ul{list-style:none;margin-top:38px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:20px 0;border-top:2px solid var(--ink)}
+.jobs h3{font-size:23px;font-weight:700;line-height:1.2}.jobs li b{font-size:23px;line-height:1.2;font-variant-numeric:tabular-nums}.jobs li p{color:var(--soft)}
+/* winter */
+.winter{position:relative;color:#fff;background:#28365a;overflow:hidden}
+.winter img{display:block;width:100%;height:clamp(520px,50vw,860px);object-fit:cover;object-position:20% 60%}
+.winter .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end}
+.winter .in>div{width:min(39%,480px)}.deg{font-size:clamp(84px,12.5vw,176px);line-height:.85;margin-left:-.04em}
+.winter h2{font-size:clamp(26px,2.9vw,40px);margin-top:18px}.winter p{margin-top:14px;font-size:18px;text-shadow:0 1px 12px rgba(25,30,60,.65)}
+/* visit */
+.visit{padding:96px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.visit dl{margin-top:26px;display:grid;grid-template-columns:1fr auto}.visit dt,.visit dd{padding:13px 0;border-top:1.5px solid var(--line)}.visit dd{font-weight:700;text-align:right}.today{background:linear-gradient(transparent 62%,var(--lit) 62%)}
+.visit .big{font-size:clamp(26px,3vw,38px);font-weight:800;font-stretch:110%;letter-spacing:-.02em;margin-top:26px;line-height:1.15}.visit .big a{color:inherit;text-decoration:none}
+.yours{background:var(--primer);color:#fff;padding:72px 0 78px}.yours .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}.yours ul{padding-left:20px;font-size:19px}.yours li{margin-bottom:9px}.yours li::marker{color:var(--lit)}
+footer{background:var(--deep);color:#fff;padding:24px 0;font-size:15px}
+.bar{display:none}
+@media(max-width:900px){
+ h1{font-size:min(8.6vw,64px)}.top nav{display:none}.ask{grid-template-columns:minmax(0,1fr);gap:14px}.ask p{font-size:17px}
+ .bay{background:linear-gradient(var(--primer) 0 100%)}.bay .w{grid-template-columns:minmax(0,1fr)}
+ .what{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.what button{flex:none}
+ .stage{margin-inline:-20px;padding-top:26px}.say{padding:14px 0 36px}
+ .sheet,.sent{grid-template-columns:minmax(0,1fr)}.sheet>*+*{border-left:0;border-top:2px dashed var(--line)}
+ .jobs ul,.visit,.yours .w{grid-template-columns:minmax(0,1fr)}.visit,.yours .w{gap:44px}.jobs,.visit{padding:68px 0}
+ .winter img{height:330px;object-position:0 70%}.winter .in{position:static;padding:30px 0 40px}.winter .in>div{width:100%}
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9}.bar a{padding:16px 8px;text-align:center;font-weight:800;text-decoration:none;background:var(--ink);color:#fff}.bar a+a{background:var(--lit);color:var(--ink)}footer{padding-bottom:84px}.top .call{display:none}
+}
+@media(max-width:520px){.board{border-spacing:3px;margin-inline:-3px}.board tr>:first-child{width:44px}.board th{font-size:13px}.board button{font-size:14px;height:48px}.tag b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sample"><div class="w">Sample website by Bagmade Studios. Ring Road Diesel, its prices and its hours are made up.</div></div>
+<header class="w">
+ <div class="top"><a class="name" href="#top" id="top">Ring Road Diesel</a><nav aria-label="Main"><a href="#jobs">Prices</a><a href="#winter">Winter</a><a href="#visit">Find us</a></nav><a class="call" href="tel:+17805550142">Call 780 555 0142</a></div>
+ <div class="ask"><h1>What’s it doing?</h1><p>Pick the problem and we’ll show you where we look first. We fix Duramax, Power Stroke, Cummins and gas pickups in Edmonton.</p></div>
+</header>
+<section class="bay dark" aria-label="Find the problem"><div class="w">
+ <div class="what" id="what"></div>
+ <div class="stage"><div class="truck" id="truck"><img src="img/shadow.webp" alt=""><img src="img/inside.webp" alt=""><img class="body" src="img/body.webp" alt="A white crew cab pickup seen from the side"></div></div>
+ <div class="say" aria-live="polite"><h2 id="sh"></h2><p id="sp"></p><p class="from" id="sf"></p><a class="go" href="#book">Book it in</a></div>
+</div></section>
+<section class="book" id="book"><div class="w"><div class="sheet" id="sheet">
+ <div class="plan"><h2>Pick a drop‑off time</h2><table class="board" id="board"></table><p class="note">Leave it with us in the morning, or bring it after lunch. Key drop is by bay 1.</p></div>
+ <form id="f" novalidate>
+  <div style="padding:clamp(22px,3.2vw,44px)"><p class="pick" id="pick"></p>
+  <label for="make">Truck</label><select id="make"><option>Duramax<option>Power Stroke<option>Cummins<option>Gas pickup</select>
+  <label for="prob">Problem</label><select id="prob"></select>
+  <label for="who">Name</label><input id="who" autocomplete="name">
+  <label for="tel">Mobile</label><input id="tel" type="tel" autocomplete="tel" inputmode="tel">
+  <p class="err" id="err" role="alert"></p><button class="go">Book this time</button></div>
+ </form>
+ <div class="done" id="done" tabindex="-1"><h2>You’re booked in</h2><ul id="sum"></ul><p class="note">This is a sample, so nothing was sent.</p><button class="again" id="again" type="button">Book another truck</button></div>
+ <div class="done"><b>What the shop gets</b><div class="phone"><small>New booking</small><p id="m1"></p><p id="m2"></p></div></div>
+</div></div></section>
+<section class="jobs w" id="jobs"><h2>What it costs to start</h2><p class="lead">You get the full price in writing before we turn a bolt. If we find more, we call you first.</p><ul id="list"></ul></section>
+<section class="winter dark" id="winter"><img src="img/winter.webp" alt="The same pickup in fresh snow at dawn with its headlights on"><div class="in w"><div><div class="deg">-30°</div><h2>Will it start in January?</h2><p>We load-test both batteries, check every glow plug and the block heater, test the coolant and change the fuel filter before it gels.</p><a class="go" href="#book" id="wb">Book a winter check, $129</a></div></div></section>
+<section class="visit w" id="visit"><div><h2>Hours</h2><dl id="hrs"></dl></div><div><h2>Find us</h2><p class="big">Your address goes here,<br>Edmonton, Alberta</p><p class="big"><a href="tel:+17805550142">780 555 0142</a></p><p class="note">Trailers fit in the yard. Leave it hitched and we’ll guide you in.</p></div></section>
+<section class="yours"><div class="w"><h2>This could be your shop</h2><ul><li>Your name, colours and photos of your own bays</li><li>Your prices, or no prices at all</li><li>Your real Google reviews, linked to where people left them</li><li>Your domain, and you own it</li></ul></div></section>
+<footer><div class="w">Sample by Bagmade Studios, Edmonton. The truck is our own 3D model.</div></footer>
+<div class="bar"><a href="tel:+17805550142">Call the shop</a><a href="#book">Book a time</a></div>
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+const SPOT={"Batteries":[16.9,42.2],"Glow plugs":[24.3,49.0],"Radiator":[12.7,39.2],"Injectors":[21.3,42.7],"Air filter":[17.1,41.0],"Turbo":[27.1,42.3],"Intercooler":[9.1,54.0],"Exhaust":[52.7,59.9],"Fuel pump":[15.7,48.5],"Front brakes":[22.4,71.3],"Rear brakes":[78.6,66.3],"Gearbox":[37.7,58.5],"Oil pan":[26.4,61.9],"Rear axle":[74.0,64.3]};
+// tags: part name, line length as a share of the truck's height. z: how far a phone zooms in, and on which point
+const P={
+cold:{n:'Won’t start cold',h:'Batteries, then glow plugs',p:'A weak battery is the usual reason on a cold morning, so both get a load test first. Then we test each glow plug and only replace the dead ones.',f:'Cold start check from $165',t:[['Batteries',22],['Glow plugs',11]],z:[21,45],b:'Load-test both batteries, test glow plugs',s:'Batteries and glow plugs'},
+white:{n:'White smoke',h:'Fuel or coolant?',p:'Raw fuel points to an injector. A sweet smell points to coolant. If your coolant is dropping, don’t drive it in. Call us and we’ll talk it through.',f:'Finding the fault from $165',t:[['Radiator',22],['Injectors',12]],z:[17,45],b:'Coolant pressure test, injector balance test',s:'Injector seals and coolant'},
+black:{n:'Black smoke',h:'It’s short on air',p:'We check the air filter, then pressure-test everything from the turbo to the engine. A split boost hose is a common cause, and one of the cheaper ones.',f:'Boost leak test from $195',t:[['Air filter',22],['Turbo',12]],z:[19,45],b:'Air filter, boost leak test',s:'Air filter and boost hoses'},
+power:{n:'Low power',h:'Fuel, boost, then exhaust',p:'We read the codes and take it for a drive. Then we check fuel pressure, boost and whether the exhaust is plugged.',f:'Finding the fault from $165',t:[['Fuel pump',24],['Turbo',12],['Exhaust',14]],z:[34,50],b:'Codes, road test, fuel pressure, boost',s:'Fuel filters'},
+brakes:{n:'Shakes when braking',h:'Rotors and calipers',p:'A shake in the wheel usually means the front rotors. We measure all four, check the calipers slide freely and show you the numbers.',f:'Front brakes from $420',t:[['Front brakes',14],['Rear brakes',14]],z:[28,66],b:'Measure rotors, check calipers',s:'Front pads and rotors'},
+leak:{n:'Leak underneath',h:'Clean it, run it, find it',p:'Oil travels, so the drip isn’t always where it starts. We clean it off, run it on the hoist and trace it back.',f:'Finding the leak from $165',t:[['Oil pan',30],['Gearbox',14],['Rear axle',14]],z:[34,60],b:'Clean and trace the leak on the hoist',s:'Oil and a drain tray'},
+winter:{n:'Winter check',b:'Batteries, glow plugs, block heater, coolant',s:'Fuel filter'}};
+const keys=Object.keys(P).filter(k=>P[k].t),truck=$('truck');
+for(const k of keys){const i=el('img');i.className='lit';i.id='l-'+k;i.alt='';i.src='img/'+k+'.webp';truck.append(i);const b=el('button',P[k].n);b.type='button';b.id='w-'+k;b.onclick=()=>pick(k);$('what').append(b)}
+for(const k in P){const o=el('option',P[k].n);o.value=k;$('prob').append(o)}
+let now='cold';
+function zoom(){const s=innerWidth<=900?(innerWidth<560?1.75:1.25):1,[x]=P[now].z||[50],r=50/s,c=Math.min(Math.max(x,r),100-r);truck.style.width=s*100+'%';truck.style.transform=s>1?`translateX(${r-c}%)`:''}
+function pick(k,open=true){now=k;for(const q of keys){$('l-'+q).classList.toggle('on',open&&q===k);$('w-'+q).setAttribute('aria-pressed',q===k)}
+ {const b=$('w-'+k),w=$('what');w.scrollTo({left:b.offsetLeft-w.offsetLeft-(w.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
+ const d=P[k];$('sh').textContent=d.h;$('sp').textContent=d.p;$('sf').textContent=d.f;$('prob').value=k;
+ truck.querySelectorAll('.tag').forEach(t=>t.remove());
+ for(const [n,len] of d.t){const g=el('div'),i=el('i');g.className='tag';g.append(el('b',n),i);g.style.left=SPOT[n][0]+'%';g.style.top=SPOT[n][1]+'%';i.style.height=len*(innerWidth<560?2.6:4)+'px';truck.append(g)}
+ zoom();if(open){truck.offsetWidth;truck.classList.add('open')}}
+addEventListener('resize',zoom);
+pick('cold',false);const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+Promise.all([...truck.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>setTimeout(()=>{if(!truck.classList.contains('open'))pick(now)},calm?0:900));
+// the week board
+const off=['1-1','7-1','12-25','12-26'],days=[],d=new Date();while(days.length<5){d.setDate(d.getDate()+1);if(d.getDay()%6&&!off.includes(d.getMonth()+1+'-'+d.getDate()))days.push(new Date(d))}
+const H=['7:30','9:00','11:00','1:30'],fmt=(x,o)=>x.toLocaleDateString('en-CA',o);let slot=null;
+const hr=el('tr');hr.append(el('td'));for(const x of days){const t=el('th');t.scope='col';t.append(fmt(x,{weekday:'short'}),el('br'),fmt(x,{month:'short',day:'numeric'}));hr.append(t)}$('board').append(hr);
+H.forEach((h,j)=>{const r=el('tr'),t=el('th',h);t.scope='row';r.append(t);days.forEach((x,i)=>{const full=(i*3+j*2)%7<2,c=el('td'),b=el('button',full?'Full':'Open');b.type='button';b.id=`s${i}${j}`;b.disabled=full;b.setAttribute('aria-label',`${fmt(x,{weekday:'long',month:'long',day:'numeric'})} at ${h}, ${full?'full':'open'}`);b.onclick=()=>choose(i,j);c.append(b);r.append(c)});$('board').append(r)});
+function choose(i,j){slot=[i,j];for(const b of $('board').querySelectorAll('button')){const me=b.id===`s${i}${j}`;b.setAttribute('aria-pressed',me);if(!b.disabled)b.textContent=me?'Yours':'Open'}$('pick').textContent=when()}
+const when=()=>`${fmt(days[slot[0]],{weekday:'long',month:'long',day:'numeric'})} at ${H[slot[1]]}`;
+{const b=$('board').querySelector('button:not(:disabled)');choose(+b.id[1],+b.id[2])}
+$('prob').onchange=e=>{if(P[e.target.value].t)pick(e.target.value)};
+$('wb').onclick=()=>{$('prob').value='winter'};
+$('f').onsubmit=e=>{e.preventDefault();const n=$('who').value.trim(),t=$('tel').value.trim(),bad=!n?'who':t.replace(/\D/g,'').length<10?'tel':'';
+ $('err').textContent=!bad?'':bad==='who'?'Add your name so we know who’s coming.':'Add a 10-digit number so we can confirm.';if(bad){$(bad).focus();return}
+ const q=P[$('prob').value];$('sum').replaceChildren(...[['Drop-off',when()],['Truck',$('make').value],['Problem',q.n],['Name',n]].map(([a,b])=>{const l=el('li',a);l.append(el('b',b));return l}));
+ $('m1').textContent=`${n}, ${$('make').value}. ${q.n}. Dropping off ${when()}. ${t}`;$('m2').textContent=`Check first: ${q.b}. Have ready: ${q.s}.`;
+ $('sheet').classList.add('sent');$('done').focus({preventScroll:true});$('book').scrollIntoView()};
+$('again').onclick=()=>{$('sheet').classList.remove('sent');$('who').value=$('tel').value='';$('who').focus()};
+$('list').append(...[['Oil and fuel filters','$289','Diesel oil, oil filter and both fuel filters'],['Finding the fault','$165','Comes off the bill if we do the repair'],['Glow plugs','$340','Tested first, so you only buy the dead ones'],['Boost leak test','$195','From the air filter to the engine'],['Front brakes','$420','Pads and rotors made for towing'],['Injectors','By quote','After a balance test shows which ones']].map(([a,b,c])=>{const l=el('li');l.append(el('h3',a),el('b',b),el('p',c));return l}));
+const T=new Date().getDay();$('hrs').append(...[['Monday to Friday','7:30 to 5:30',T%6>0],['Saturday','By booking',T===6],['Sunday','Closed',T===0]].flatMap(([a,b,c])=>{const x=el('dt'),s=el('span',a);if(c)s.className='today';x.append(s);return[x,el('dd',b)]}));
+}
+</script>
+</body></html>
